@@ -10,7 +10,7 @@ ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.sh, docker/prepare_work.sh, docker/summarize.m, docker/shims/{sum.m,round.m}
 base_image: ubuntu:24.04 (GNU Octave 8.4 + octave-statistics)
-gpu_required: no
+gpu_required: "no"
 data: bundled (per-recording TDOA files audio/*.mat, odometry displacement/*.mat, dt.mat; raw wavs on OneDrive not needed) + synthetic simulations
 demo: quick_start.m + sim_main.m (Parts A-D, NMC=5 Monte Carlo runs/config/trajectory, with CRLB) + real_main.m on the bundled real TDOAs (20 experiments/case), summarised vs CRLB, paper Table II and the authors' outputs/*.mat
 run_command: docker build --progress=plain -t osrr/aislab-sustech__hybrid-tdoa-calib:demo . && docker run --rm --name osrr_htdoa -v $PWD/out:/out osrr/aislab-sustech__hybrid-tdoa-calib:demo
@@ -20,7 +20,7 @@ fixes: Octave shims for sum(x,'all') and round(x,n); patched copies of entry scr
 image_size: 1.01 GB
 build_minutes: 1
 work_minutes: 45
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
