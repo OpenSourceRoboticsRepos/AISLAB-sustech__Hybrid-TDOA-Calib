@@ -36,3 +36,10 @@ docker run --rm --name osrr_htdoa -e NMC=20 -e NREAL=40 -e PARTS="sim" -v $PWD/o
 - `docker/shims/` - `sum.m` (`'all'`), `round.m` (digits argument).
 - `docker/summarize.m` - medians of mic/offset/drift errors per configuration for this run vs the authors' `outputs/*.mat`, and CRLB vs paper Table II.
 - `docker/run_demo.sh` - runs everything, writes logs, `.mat` results and `quick_start.png` to `/out`, prints `[demo] RESULT: PASS|FAIL`.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/aislab-sustech__hybrid-tdoa-calib:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/aislab-sustech__hybrid-tdoa-calib:demo osrr/aislab-sustech__hybrid-tdoa-calib:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
