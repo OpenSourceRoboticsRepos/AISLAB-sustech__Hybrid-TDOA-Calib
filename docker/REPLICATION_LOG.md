@@ -98,7 +98,8 @@ Final run of the baked image (`NMC=5`, `NREAL=20`, `SEED=1`):
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2024/repos/AISLAB-sustech__Hybrid-TDOA-Calib
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/AISLAB-sustech__Hybrid-TDOA-Calib.git
+cd AISLAB-sustech__Hybrid-TDOA-Calib
 docker build --progress=plain -t osrr/aislab-sustech__hybrid-tdoa-calib:demo .
 docker run --rm --name osrr_htdoa -v $PWD/out:/out osrr/aislab-sustech__hybrid-tdoa-calib:demo
 # more Monte Carlo runs / real experiments, or a single part:
